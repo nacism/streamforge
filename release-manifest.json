@@ -59,8 +59,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5010,
-      "sha256": "4bdc291805e45fb8179fb0119de5193b5088bbc88aaf36488ae77931d1fb9023",
+      "bytes": 5658,
+      "sha256": "065b252afbc26b7c8f60b5ffeedac6a802e8e02dddf6643a28ba0463e8e4cc32",
       "origin": "release-overlay"
     },
     {
@@ -296,6 +296,66 @@
       "bytes": 3015,
       "sha256": "ca7422f2ebabb3600baf9144e86fccbcfb501492b63244d9c99d7f61bacaf883",
       "origin": "reviewed-checkout"
+    },
+    {
+      "path": "docs/assets/architecture.svg",
+      "bytes": 3797,
+      "sha256": "bc32d9a41217c5a029358acb997735450d3dd37e0c77e54588f703e67d788b41",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/assets/badge-api.svg",
+      "bytes": 858,
+      "sha256": "06d4d12c392a8df7ab72d693de36101da2a046039e57558d7661dbbe29bba0cc",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/assets/badge-license.svg",
+      "bytes": 952,
+      "sha256": "b2d3907c49ccecb018dc8c7a69302cd4fb93086875cb74b7c0e26692dc08250a",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/assets/badge-linux.svg",
+      "bytes": 957,
+      "sha256": "2b53d0a922014a9f7ceeb7883b9ee1731d75a6c0a93cb2c24c7297ab85d0d215",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/assets/badge-media.svg",
+      "bytes": 871,
+      "sha256": "b838a3550eb380d2e6c72a2dfe1f0f0ceb03d880c94974663db3b01cba017893",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/assets/badge-quality.svg",
+      "bytes": 883,
+      "sha256": "3615e32046eab7f965075676d6698f8c9d6f2eb84b951b8d377773dbaa30056a",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/assets/badge-rust.svg",
+      "bytes": 895,
+      "sha256": "29481f9f161704a53055c6a7d1c46c1108d664a0b605d829f666d00e7da26c9e",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/assets/badge-windows.svg",
+      "bytes": 784,
+      "sha256": "d4d1b28db6f328b8c45b58dd33f889a3bfb2ed74082534d6dc11bfef521e9a16",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/assets/streamforge-banner.jpg",
+      "bytes": 185613,
+      "sha256": "cf87a2e0286b51ef94b47a42ac5db0207aba44d39c8e39c93570e2fe797af6b5",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/assets/streamforge-logo.png",
+      "bytes": 137166,
+      "sha256": "f7a8b554b05c856df7e0c9f6f8bf804bcfa0183c65e438ee0fa987d8dbdeb3d3",
+      "origin": "release-overlay"
     },
     {
       "path": "docs/deploy.md",

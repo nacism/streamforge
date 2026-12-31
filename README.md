@@ -1,3 +1,17 @@
+<p align="center">
+  <img src="docs/assets/streamforge-banner.jpg" alt="StreamForge — Media Download Engine" width="100%" />
+</p>
+
+<p align="center">
+  <img src="docs/assets/badge-rust.svg" alt="Rust engine" />
+  <img src="docs/assets/badge-linux.svg" alt="Ubuntu primary target" />
+  <img src="docs/assets/badge-windows.svg" alt="Windows x64" />
+  <img src="docs/assets/badge-api.svg" alt="REST and SSE API" />
+  <img src="docs/assets/badge-media.svg" alt="HTTP, HLS and DASH" />
+  <img src="docs/assets/badge-quality.svg" alt="Automatic quality and per-job byte cap" />
+  <img src="docs/assets/badge-license.svg" alt="Apache 2.0 license" />
+</p>
+
 # StreamForge
 
 **A Linux-first Rust service for queueing and delivering authorized media.**
@@ -15,12 +29,9 @@ Submit a URL from your app, follow a durable job, then fetch the finished file. 
 | Quality | Automatic compatible format selection and optional per-job byte cap with a reported downgrade reason |
 | Clients | CLI, [Python](examples/python_client.py), [Next.js](examples/nextjs/README.md), [private Telegram bot](examples/telegram_bot.md) |
 
-~~~text
-Your app or bot  ->  Loopback StreamForge API  ->  SQLite queue
-                              ^                      |
-                              |              Workers / FFmpeg
-                              +----------  Private artifact store
-~~~
+## Architecture
+
+![StreamForge architecture — client, API, durable queue, media workers and private artifact storage](docs/assets/architecture.svg)
 
 ## Quick start on Ubuntu
 
@@ -63,3 +74,5 @@ The server's artifact and storage ceilings apply to every tenant. A client can r
 - The static audit resolved two issues: local test environment isolation and durable job finalization during transient database writes. [Verification](docs/verification.md) distinguishes historical Windows results, local dependency checks and the remaining Linux release gates. [Release checklist](docs/release-checklist.md) covers deployment and publication.
 
 This is a source-only publication candidate. StreamForge is licensed under the [Apache License 2.0](LICENSE). Third-party dependencies and separately installed tools retain their own licenses. See [SECURITY.md](SECURITY.md) for private vulnerability reporting.
+
+[Project logo](docs/assets/streamforge-logo.png) · [Project banner](docs/assets/streamforge-banner.jpg)
