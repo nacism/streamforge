@@ -1,0 +1,43 @@
+# Ubuntu systemd baseline. Install as /etc/streamforge/config.toml.
+# API keys live in systemd credentials or a private administrator-owned file.
+bind = "127.0.0.1:8080"
+data_dir = "/var/lib/streamforge"
+
+[network]
+source_hosts = []
+webhook_hosts = []
+allow_http = false
+egress = "system"
+connect_timeout_seconds = 10
+read_timeout_seconds = 20
+max_redirects = 4
+
+[limits]
+workers = 1
+per_tenant_running = 1
+per_tenant_queue = 5
+max_active_jobs = 10
+max_records = 1000
+concurrent_transfers = 4
+segment_parallelism = 2
+max_extractors = 1
+max_sse_clients = 8
+max_file_readers = 8
+max_artifact_bytes = 1073741824 # Operator limit; not Telegram's per-job cap.
+max_storage_bytes = 8589934592  # Logical budget; separately size and quota the volume.
+job_timeout_seconds = 3600
+result_ttl_seconds = 86400
+history_ttl_seconds = 604800
+rate_per_minute = 120
+
+[media]
+ffmpeg = "/usr/bin/ffmpeg"
+ffprobe = "/usr/bin/ffprobe"
+timeout_seconds = 1800
+
+[youtube]
+backend = "native"
+trusted_egress = false
+max_duration_seconds = 3600
+max_height = 4320
+bytes_per_second = 2097152

@@ -1,0 +1,39 @@
+[Unit]
+Description=StreamForge media job API
+After=network.target
+
+[Service]
+Type=exec
+User=streamforge
+Group=streamforge
+WorkingDirectory=/opt/streamforge
+StateDirectory=streamforge
+StateDirectoryMode=0700
+UMask=0077
+LoadCredential=api-key:/etc/streamforge/credentials/api-key
+ExecStartPre=/usr/bin/python3 -I -B /opt/streamforge/bin/service.py preflight
+ExecStart=/usr/bin/python3 -I -B /opt/streamforge/bin/service.py serve
+Restart=on-failure
+RestartSec=5s
+TimeoutStartSec=90s
+TimeoutStopSec=60s
+KillMode=mixed
+NoNewPrivileges=true
+CapabilityBoundingSet=
+AmbientCapabilities=
+PrivateTmp=true
+PrivateDevices=true
+ProtectSystem=strict
+ProtectHome=true
+ProtectKernelTunables=true
+ProtectKernelModules=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+MemoryHigh=2G
+MemoryMax=3G
+CPUQuota=200%
+TasksMax=256
+LimitNOFILE=8192
+
+[Install]
+WantedBy=multi-user.target

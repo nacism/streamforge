@@ -1,0 +1,17 @@
+services:
+  streamforge:
+    build: .
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      STREAMFORGE_API_KEY: ${STREAMFORGE_API_KEY:?Set STREAMFORGE_API_KEY before starting}
+      RUST_LOG: info
+    volumes:
+      - streamforge-data:/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    stop_grace_period: 30s
+volumes:
+  streamforge-data:

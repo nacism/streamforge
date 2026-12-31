@@ -1,0 +1,51 @@
+bind = "127.0.0.1:8080"
+data_dir = "data"
+
+# Put secrets in a private TOML or provide STREAMFORGE_API_KEY for tenant "default".
+# [api_keys]
+# pipeline_a = "replace-with-a-random-secret-at-least-16-chars"
+# admin = "replace-with-an-independent-random-secret"
+
+[network]
+source_hosts = []
+webhook_hosts = []
+allow_http = false
+# system is normal OS routing (off). Choose one of system, tun, proxy.
+egress = "system"
+# tun_local_address = "10.0.0.2"   # Existing TUN interface IP, not its gateway.
+# http_proxy = "http://127.0.0.1:8081" # Existing trusted HTTP CONNECT proxy; YouTube only.
+connect_timeout_seconds = 10
+read_timeout_seconds = 20
+max_redirects = 4
+
+[limits]
+workers = 3
+per_tenant_running = 2
+concurrent_transfers = 24
+segment_parallelism = 6
+max_artifact_bytes = 1073741824
+max_storage_bytes = 25769803776
+result_ttl_seconds = 86400
+history_ttl_seconds = 604800
+rate_per_minute = 120
+
+[media]
+ffmpeg = "ffmpeg"
+ffprobe = "ffprobe"
+timeout_seconds = 1800
+
+# [webhooks]
+# pipeline_a = "https://your-webhook-host.example/path"
+
+[youtube]
+# Native remains default. External needs an explicitly trusted restricted
+# egress boundary; this acknowledgment does not set firewall rules.
+backend = "native"
+trusted_egress = false
+# executable = '/absolute/path/to/verified/yt-dlp' # Linux; Windows use its separate profile.
+# sha256 = "replace-with-the-exact-platform-artifact-sha256"
+# node = '/absolute/path/to/node'
+max_duration_seconds = 3600
+# External YouTube quality cap: shorter side of landscape/portrait video.
+max_height = 4320
+bytes_per_second = 2097152

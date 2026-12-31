@@ -1,0 +1,391 @@
+{
+  "schema": 1,
+  "project": "StreamForge",
+  "scope": "source-only release candidate; no binary or runtime verification attestation",
+  "files": [
+    {
+      "path": ".dockerignore",
+      "bytes": 1261,
+      "sha256": "ffed44eca2c5cb1b35927ae23a75a713aed4ad40de6ece1bc8f056334ecf8fc4",
+      "origin": "release-overlay"
+    },
+    {
+      "path": ".gitattributes",
+      "bytes": 264,
+      "sha256": "5d763639f1a8222ad75b7d535e3424939a8fb425e61d00bd1e3ac5e199b3dd79",
+      "origin": "release-overlay"
+    },
+    {
+      "path": ".github/workflows/ci.yml",
+      "bytes": 1723,
+      "sha256": "27de4393d891aa5f897adb904c10b1c8b05b6b5e78b417a0916c8cb6489a871f",
+      "origin": "release-overlay"
+    },
+    {
+      "path": ".gitignore",
+      "bytes": 232,
+      "sha256": "32f2f3f2f4dddc9f9745f3c53835c02f5a0b06ddf98b7d39ed0323a6c547c72d",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "CHANGELOG.md",
+      "bytes": 1130,
+      "sha256": "094d2c6f765ff9f700a126cbca4a37ea1805cbf360628085113ee09d9c04297d",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "Cargo.lock",
+      "bytes": 63259,
+      "sha256": "0dd42a42a70825b6262759a321d3e7973909df20d976d2d17400709b41c60cf1",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "Cargo.toml",
+      "bytes": 1544,
+      "sha256": "11c0b3783fd28ec3980e6ebcbaff0284acb0a941f24ccc2dbc5d3cdbef6722e5",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "Dockerfile",
+      "bytes": 1024,
+      "sha256": "73ce55c529fc6cd2fade993fdb053d238818a4a8cdabedb9ea0e0259934aff98",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5010,
+      "sha256": "4bdc291805e45fb8179fb0119de5193b5088bbc88aaf36488ae77931d1fb9023",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "SECURITY.md",
+      "bytes": 1483,
+      "sha256": "5f7299b3f09c0b3e6b9bbf96e2eaf3c577e130074dd8c9f7d824e24e0f8c0f86",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "compose.yaml",
+      "bytes": 383,
+      "sha256": "985bde9a121dc067487f64497cced460490ef66b599340d894a74221ac480636",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "config/docker.toml",
+      "bytes": 41,
+      "sha256": "382bb35c9eaa3a14bfb45d6eee2439241971da6972a4fad961f21c48452f509c",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "config/streamforge.example.toml",
+      "bytes": 1569,
+      "sha256": "bc17bff985fe5ce1f69e654b744050a6303ca9fd1c54d14b9a4937f9dae17330",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "config/streamforge.private-bot.toml",
+      "bytes": 1511,
+      "sha256": "73c91cba13e8f02dea39a7181007b4c2ce1e3ecbbbc953dd7b093133c84e8c46",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "crates/streamforge-api/Cargo.toml",
+      "bytes": 625,
+      "sha256": "a1db287d8a7458c149d07a40a9717c32c537a5d07b65d360abe148c94df0ef43",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "crates/streamforge-api/src/lib.rs",
+      "bytes": 19800,
+      "sha256": "10d14f1f7d01827361c0fe6551669220cdc76ff59bc717fc202b89ef181d417c",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-cli/Cargo.toml",
+      "bytes": 764,
+      "sha256": "1e92d15a80a4acbd203fe6acf7a83a391347676beaf638ddd6a3f490bd304403",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "crates/streamforge-cli/src/main.rs",
+      "bytes": 15074,
+      "sha256": "10460061edff88b09e7329b5bf20cec437bc0da105a123981bc5ad80b636c383",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-core/Cargo.toml",
+      "bytes": 565,
+      "sha256": "3bf43a38aba74220163133f4613f23928189ce67a870664e2675a8460a720b8f",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "crates/streamforge-core/src/config.rs",
+      "bytes": 22135,
+      "sha256": "3d018f74012f0e6729a3b697c846e694d0542c2a2b6a50428b49765047f14335",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-core/src/error.rs",
+      "bytes": 6242,
+      "sha256": "88afad5a115c80b12e59afa59005522722efa2393bb0b77b9f312820f404f2d7",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-core/src/fs.rs",
+      "bytes": 1956,
+      "sha256": "05830af46ac46602575d589b024ec3c1431f9365f5b3e7da3aeff6f9e5c53d79",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-core/src/http.rs",
+      "bytes": 22901,
+      "sha256": "bfa2063ed3802ad37b773a4c46f1b69a23f90ef5680206a784dd9a31481645b2",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-core/src/lib.rs",
+      "bytes": 141,
+      "sha256": "640215586a78adca774f4a5f06b3403dd76a93c1933061ea1957893b8f3a6629",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-core/src/model.rs",
+      "bytes": 10065,
+      "sha256": "d1ac99225b32865db5eb4faaf7d439f59b09238b6c1c5662efd0c209a3d94654",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-download/Cargo.toml",
+      "bytes": 490,
+      "sha256": "e414e5943d84e8eb09e382a3972f53f5587e4cf538b2309d2714ec4e06690837",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "crates/streamforge-download/src/lib.rs",
+      "bytes": 23751,
+      "sha256": "174064dd247365aad064c36432f9a0b5b60713fc99d273bc1a764c4348c9a2e1",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-download/src/manifest.rs",
+      "bytes": 25183,
+      "sha256": "0f734b40de02a83d468e209d05b1f40fdf71953d2d78e77319c85491abe00358",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-engine/Cargo.toml",
+      "bytes": 1020,
+      "sha256": "870276a1de9c664d92b9924823550a831cf956b14e3d78bf3b5e404f05b7e247",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "crates/streamforge-engine/src/child_tree.rs",
+      "bytes": 17003,
+      "sha256": "01e33ad9abb55abf8c2e87a886c9b93253be148df18ee4506d3b89a0f9208f06",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-engine/src/external_youtube.rs",
+      "bytes": 46373,
+      "sha256": "8d670aa0e8d726575f437d5c9a1746d7585f79cba8754bef4cb72f36bb1a807f",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-engine/src/lib.rs",
+      "bytes": 43755,
+      "sha256": "15b5b1b5cd1dc4d3d396b32dbd1be24ee822338142676e1b7e995c9bb854bb9a",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-engine/src/schema.sql",
+      "bytes": 1346,
+      "sha256": "5c3c06b97c1b16de3939ae65c4cd984d3bd6fac77c324019fc54fed55a33a0fd",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-engine/src/store.rs",
+      "bytes": 28889,
+      "sha256": "62a25c9e02789adba38b04552c05ab0d527bf3efbdd1020271bd5c4e7d343e2a",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-engine/src/youtube_tests.rs",
+      "bytes": 44850,
+      "sha256": "bea05bc916f60b5e1301e8b183532255928bf077f99cc7cbd59d189c1f616219",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-extractors/Cargo.toml",
+      "bytes": 435,
+      "sha256": "5d83c93ba3efebc0c96ced99900c9f9d4c186f6e0630bba46e6e03be976b64e9",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "crates/streamforge-extractors/src/lib.rs",
+      "bytes": 28338,
+      "sha256": "1b413c8033e9434bce7b66898c2d502b284c99484cb0b859d778524416810ae4",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-extractors/src/quality_selection.rs",
+      "bytes": 18589,
+      "sha256": "3ce25e975d179f53fbb1b11fc6ea6f4406178e08baa3e60d6090d73681e4f7f7",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-extractors/src/youtube.rs",
+      "bytes": 43276,
+      "sha256": "5498a87d3d0c3d80514833ec7af707ebd9da8447875107ff3eada6b145fca590",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "crates/streamforge-media/Cargo.toml",
+      "bytes": 314,
+      "sha256": "f65a67a2b94bcad7d7df86f88e72f2ed6771c50e44a772b06245deeb311c2796",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "crates/streamforge-media/src/lib.rs",
+      "bytes": 18473,
+      "sha256": "df9528abdaa3ab8562a75ad220e07f671bb1f7cf7564386b050bbfb058e82ded",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "deploy/ubuntu/README.md",
+      "bytes": 8261,
+      "sha256": "86de596275e2a7798caf724659f9818cf3f78752e2a597d3eff3d50aa18488c6",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "deploy/ubuntu/service.py",
+      "bytes": 8421,
+      "sha256": "9d7d1c9a12c8991d71f9a44eb4b6dab5892f79fbf0cdfbb430c7ef1ff3cfd2ac",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "deploy/ubuntu/streamforge-external.toml.example",
+      "bytes": 1425,
+      "sha256": "742fbd334f50c340d33e3dc42161edc5aacfa96d5ffa582c59834a2a33d9ab69",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "deploy/ubuntu/streamforge.service",
+      "bytes": 863,
+      "sha256": "775825a015b0fa863692cf6198de9dc4ae716dcb7b417ce11783a66cad7bfb80",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "deploy/ubuntu/streamforge.toml.example",
+      "bytes": 1062,
+      "sha256": "357c58496e6e739c6ae69111695425158bdb0eb52cd3bc5045df5c1f4f5aa014",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/api.md",
+      "bytes": 14654,
+      "sha256": "68f63873b68475eb4f26db877ffedfd8bb81f7504795ceb0104b3e233f3ec256",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "docs/architecture.md",
+      "bytes": 3015,
+      "sha256": "ca7422f2ebabb3600baf9144e86fccbcfb501492b63244d9c99d7f61bacaf883",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "docs/deploy.md",
+      "bytes": 3290,
+      "sha256": "dad35439c119fc8ee7392b82e36e0ab8a03074fc54cc5993e47b876e73da53d4",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/integration.md",
+      "bytes": 5699,
+      "sha256": "90a5b30e338ed9131a449224549fc62ee8779d8175a9e1a874469c4170b47e20",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/production-egress.md",
+      "bytes": 4047,
+      "sha256": "0506afd0f7d498101e8d12292abe3de2f07511ba5e97aa166e0d35a26408e02e",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/release-checklist.md",
+      "bytes": 2459,
+      "sha256": "0e701b8e40dbd98b85261ac2cb2aff7197af0d2c395b686700d248969de2f1e0",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/verification.md",
+      "bytes": 3908,
+      "sha256": "28491f04fb74bb2b378f029e50f59013012a4eac1fe4ad03a9ee45ed41c162b4",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "docs/windows.md",
+      "bytes": 2928,
+      "sha256": "e9cfbccbf740b2f47ff32f21a6303ff88b6c884eee3cf786c4b0398f1c2c38cb",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "examples/nextjs/README.md",
+      "bytes": 1192,
+      "sha256": "f1949b681690efe8fd8b2a85ef9640add19f2d0456d9dde746c9d17018fee5ad",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "examples/nextjs/lib/streamforge.ts",
+      "bytes": 1745,
+      "sha256": "aa24906d7b15ce9c176303e8d5b0a04e7554143e04dbf7eebd45b0636770cb52",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "examples/python_client.py",
+      "bytes": 1881,
+      "sha256": "2e6e4b7d3567d101488b52122cf3f3f9da071c70b98228292833919c6991d0b7",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "examples/telegram_bot.md",
+      "bytes": 6654,
+      "sha256": "332e4b8a0a523d03cf39bd4bf0094f0c9a1ba2b20c32f2b981e54a2c62629bb3",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "examples/telegram_bot.py",
+      "bytes": 33116,
+      "sha256": "87be1336dcb42a4f01b20e0fa9a149b66b9e487f3ab2f1e1d9651111ed1414e3",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "examples/telegram_transport.py",
+      "bytes": 17440,
+      "sha256": "4ef34a2228e76a821f812a8cff28634ea6c4e5c313202d56567898c8cb337e83",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "scripts/Start-StreamForgePrivateBot.ps1",
+      "bytes": 6229,
+      "sha256": "cb4b1ec1e4e4c670f012a60e1ebf335de63f5917bf5b866dba91fa5b02a68b7d",
+      "origin": "release-overlay"
+    },
+    {
+      "path": "tests/e2e.py",
+      "bytes": 20365,
+      "sha256": "482858381b2879d722b479d076a297b2105b68d101c8fb22d4e373a5afac8d7f",
+      "origin": "reviewed-checkout"
+    },
+    {
+      "path": "tests/telegram_bot_test.py",
+      "bytes": 51719,
+      "sha256": "bd884dd1ab8cd9ff4c0cf60c3a28486d664c00c06f99da851491ff46bc8e7b9f",
+      "origin": "reviewed-checkout"
+    }
+  ]
+}

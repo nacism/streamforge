@@ -1,0 +1,50 @@
+# Optional Ubuntu external YouTube profile; NOT a firewall configuration.
+# Only install after enforcing and testing the production egress boundary.
+bind = "127.0.0.1:8080"
+data_dir = "/var/lib/streamforge"
+
+[network]
+source_hosts = []
+webhook_hosts = []
+allow_http = false
+egress = "proxy"
+# Example restricted CONNECT proxy on this host. Edit if the isolated listener uses another port.
+http_proxy = "http://127.0.0.1:3128"
+connect_timeout_seconds = 10
+read_timeout_seconds = 20
+max_redirects = 4
+
+[limits]
+workers = 1
+per_tenant_running = 1
+per_tenant_queue = 5
+max_active_jobs = 10
+max_records = 1000
+concurrent_transfers = 4
+segment_parallelism = 2
+max_extractors = 1
+max_sse_clients = 8
+max_file_readers = 8
+max_artifact_bytes = 1073741824
+max_storage_bytes = 8589934592
+job_timeout_seconds = 3600
+result_ttl_seconds = 86400
+history_ttl_seconds = 604800
+rate_per_minute = 120
+
+[media]
+ffmpeg = "/usr/bin/ffmpeg"
+ffprobe = "/usr/bin/ffprobe"
+timeout_seconds = 1800
+
+[youtube]
+backend = "external"
+# Official Unix zipimport artifact, not yt-dlp_linux or yt-dlp.exe.
+executable = "/opt/streamforge/tools/yt-dlp-2026.12.12/yt-dlp"
+sha256 = "64dc23fcd1838b1c085d20b4e60c63add7d8847f93348f58f28dc91ddf9a07cf"
+node = "/opt/streamforge/tools/node/bin/node"
+# Manually switch only after docs/production-egress.md acceptance checks.
+trusted_egress = false
+max_duration_seconds = 3600
+max_height = 4320
+bytes_per_second = 2097152

@@ -1,0 +1,33 @@
+# Default deny. Exceptions name individual source files only, never directories.
+# Update this list when adding a build input.
+**
+!Cargo.toml
+!Cargo.lock
+!config/docker.toml
+!crates/streamforge-api/Cargo.toml
+!crates/streamforge-api/src/lib.rs
+!crates/streamforge-cli/Cargo.toml
+!crates/streamforge-cli/src/main.rs
+!crates/streamforge-core/Cargo.toml
+!crates/streamforge-core/src/config.rs
+!crates/streamforge-core/src/error.rs
+!crates/streamforge-core/src/fs.rs
+!crates/streamforge-core/src/http.rs
+!crates/streamforge-core/src/lib.rs
+!crates/streamforge-core/src/model.rs
+!crates/streamforge-download/Cargo.toml
+!crates/streamforge-download/src/lib.rs
+!crates/streamforge-download/src/manifest.rs
+!crates/streamforge-engine/Cargo.toml
+!crates/streamforge-engine/src/child_tree.rs
+!crates/streamforge-engine/src/external_youtube.rs
+!crates/streamforge-engine/src/lib.rs
+!crates/streamforge-engine/src/schema.sql
+!crates/streamforge-engine/src/store.rs
+!crates/streamforge-engine/src/youtube_tests.rs
+!crates/streamforge-extractors/Cargo.toml
+!crates/streamforge-extractors/src/lib.rs
+!crates/streamforge-extractors/src/quality_selection.rs
+!crates/streamforge-extractors/src/youtube.rs
+!crates/streamforge-media/Cargo.toml
+!crates/streamforge-media/src/lib.rs

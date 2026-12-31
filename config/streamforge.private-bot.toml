@@ -1,0 +1,48 @@
+# Private, single-user YouTube service profile; separate from generic defaults.
+# Use scripts/Start-StreamForgePrivateBot.ps1 for the Windows portable tools.
+# For another deployment supply trusted absolute tool paths and a private key.
+bind = "127.0.0.1:8080"
+data_dir = "data-private-bot"
+
+[network]
+source_hosts = []
+webhook_hosts = []
+allow_http = false
+egress = "proxy"
+# A loopback listener must be supplied explicitly via the Windows launcher's -ProxyPort.
+connect_timeout_seconds = 10
+read_timeout_seconds = 20
+max_redirects = 4
+
+[limits]
+workers = 1
+per_tenant_running = 1
+per_tenant_queue = 5
+max_active_jobs = 10
+max_records = 1000
+concurrent_transfers = 4
+segment_parallelism = 2
+max_extractors = 1
+max_sse_clients = 4
+max_file_readers = 4
+# Operational ceiling shared by API clients. Telegram passes its own smaller job cap.
+max_artifact_bytes = 1073741824 # 1 GiB
+max_storage_bytes = 8589934592 # 8 GiB logical budget, not an OS disk quota
+job_timeout_seconds = 900
+result_ttl_seconds = 86400
+history_ttl_seconds = 604800
+rate_per_minute = 240
+
+[media]
+timeout_seconds = 300
+
+[youtube]
+backend = "external"
+# Keep false in this template. The launcher requires a separate explicit choice.
+# This acknowledgment never creates or verifies a firewall.
+trusted_egress = false
+sha256 = "4ecf269cf8d492df9a1e5c8b52658a2b531bb18cb7739045229707fa3d8c76b6"
+max_duration_seconds = 3600
+# External YouTube short-side ceiling, independent of the Telegram byte cap.
+max_height = 4320
+bytes_per_second = 2097152

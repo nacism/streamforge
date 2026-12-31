@@ -1,0 +1,49 @@
+name: Verify StreamForge (manual)
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  CARGO_BUILD_JOBS: "2"
+
+jobs:
+  verify:
+    name: Verify on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 35
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, ubuntu-26.04, windows-2025]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.13"
+      - name: Install Linux media and TLS tools
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends ffmpeg libssl-dev pkg-config
+      - name: Verify with the locked Rust dependencies
+        run: |
+          rustup toolchain install stable --profile minimal
+          cargo +stable test --workspace --locked
+          cargo +stable build --workspace --release --locked
+      - name: Linux native YouTube fixture
+        if: runner.os == 'Linux'
+        run: cargo +stable test -p streamforge-engine --locked youtube_download -- --ignored
+      - name: Linux API and Telegram end-to-end fixtures
+        if: runner.os == 'Linux'
+        run: |
+          python -B tests/e2e.py --binary target/release/streamforge
+          python -B tests/telegram_bot_test.py --binary target/release/streamforge -v
+      - name: Windows API and Telegram mocks
+        if: runner.os == 'Windows'
+        run: |
+          python -B tests/e2e.py --binary target/release/streamforge.exe --skip-media
+          python -B tests/telegram_bot_test.py -v
