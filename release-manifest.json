@@ -22,6 +22,12 @@
       "origin": "release-overlay"
     },
     {
+      "path": ".github/workflows/linux-artifact.yml",
+      "bytes": 3459,
+      "sha256": "3297582bf04f4e40440e0b75cb086efc669141d18b3f9c8a0b9c8eaed8665198",
+      "origin": "release-overlay"
+    },
+    {
       "path": ".gitignore",
       "bytes": 232,
       "sha256": "32f2f3f2f4dddc9f9745f3c53835c02f5a0b06ddf98b7d39ed0323a6c547c72d",

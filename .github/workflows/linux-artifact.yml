@@ -1,0 +1,89 @@
+name: Build StreamForge Linux artifact (manual)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SOURCE_SHA: a534e1943edfa440719e53b00385e783362fdafb
+  RUST_TARGET: x86_64-unknown-linux-gnu
+  CARGO_BUILD_JOBS: "2"
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Check out the reviewed source
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ env.SOURCE_SHA }}
+          persist-credentials: false
+
+      - name: Prepare the Ubuntu 24.04 x86-64 toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          . /etc/os-release
+          test "$ID" = ubuntu
+          test "$VERSION_ID" = 24.04
+          test "$(uname -m)" = x86_64
+          test "$(git rev-parse HEAD)" = "$SOURCE_SHA"
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            binutils build-essential ca-certificates ffmpeg libssl-dev pkg-config python3
+          rustup toolchain install stable --profile minimal --target "$RUST_TARGET"
+
+      - name: Build the locked release
+        shell: bash
+        run: |
+          cargo +stable build --workspace --release --locked --target "$RUST_TARGET"
+
+      - name: Check and archive the same executable
+        shell: bash
+        run: |
+          set -euo pipefail
+          payload="$RUNNER_TEMP/streamforge-package"
+          artifact="$RUNNER_TEMP/streamforge-artifact"
+          install -d "$payload" "$artifact"
+          install -m 0755 "target/$RUST_TARGET/release/streamforge" "$payload/streamforge"
+          install -m 0644 LICENSE "$payload/LICENSE"
+
+          LC_ALL=C readelf -h "$payload/streamforge" \
+            | grep -E 'Machine:[[:space:]]+Advanced Micro Devices X86-64'
+          ldd "$payload/streamforge" | tee "$payload/RUNTIME-LIBRARIES.txt"
+          if grep -F 'not found' "$payload/RUNTIME-LIBRARIES.txt"; then
+            exit 1
+          fi
+
+          "$payload/streamforge" --version
+          python3 -B tests/e2e.py --binary "$payload/streamforge"
+          python3 -B tests/telegram_bot_test.py --binary "$payload/streamforge" -v
+
+          {
+            printf 'source_commit=%s\nworkflow_commit=%s\n' "$SOURCE_SHA" "$GITHUB_WORKFLOW_SHA"
+            printf 'target=%s\nrunner=%s\n' "$RUST_TARGET" ubuntu-24.04
+            printf 'run_id=%s\nrun_attempt=%s\n' "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT"
+            getconf GNU_LIBC_VERSION
+            pkg-config --modversion openssl | sed 's/^/openssl=/'
+            rustc +stable -Vv
+          } > "$payload/BUILD-INFO.txt"
+          (cd "$payload" && sha256sum streamforge > SHA256SUMS)
+
+          archive=streamforge-ubuntu-24.04-x86_64.tar.gz
+          tar --owner=0 --group=0 --numeric-owner -czf "$artifact/$archive" \
+            -C "$payload" streamforge SHA256SUMS BUILD-INFO.txt RUNTIME-LIBRARIES.txt LICENSE
+          (cd "$artifact" && sha256sum "$archive" > SHA256SUMS)
+
+      - name: Upload the verified Linux archive
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: streamforge-ubuntu-24.04-x86_64-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/streamforge-artifact/streamforge-ubuntu-24.04-x86_64.tar.gz
+            ${{ runner.temp }}/streamforge-artifact/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
